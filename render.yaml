@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: tasty-tongue-masalas
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_PIN
+        generateValue: true
+      - key: TT_DB_PATH
+        value: /app/data/tasty-tongue.db
+    disk:
+      name: tasty-tongue-data
+      mountPath: /app/data
+      sizeGB: 1

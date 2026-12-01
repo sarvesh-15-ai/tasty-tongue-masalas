@@ -1,0 +1,24 @@
+{
+  "name": "tasty-tongue-masalas",
+  "version": "1.0.0",
+  "description": "Full-stack storefront and order management platform for Tasty Tongue Masalas",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "keywords": [
+    "masala",
+    "spices",
+    "south-indian",
+    "ecommerce",
+    "nodejs",
+    "sqlite"
+  ],
+  "author": "Tasty Tongue Masalas",
+  "license": "ISC",
+  "type": "commonjs"
+}

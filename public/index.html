@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Tongue Masalas — Authentic South Indian Spices &amp; Health Mixes</title>
+  <meta name="description" content="Spice up your taste! Shop Tasty Tongue Masalas: small-batch Sambar Powder, Rasam Powder, Idli Podis, Karuppu Kavuni Kanji Mix, Biryani Masala, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
+</head>
+<body>
+  <!-- Announcement Strip -->
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>Fresh Small-Batch Grinding • Free Standard Delivery on Orders ₹499+</span>
+      <span class="announcement-contact">Order by Phone / WhatsApp: <a href="tel:+919944982329">99449 82329</a></span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Header (Inspired by Tasty Tongue Dark Bar) -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand-lockup" aria-label="Tasty Tongue Masalas Home">
+        <img src="/images/tasty-tongue-logo.jpg" alt="Tasty Tongue Logo" class="brand-thumb" />
+        <div class="brand-text">
+          <span class="brand-name">Tasty Tongue Masalas</span>
+          <span class="brand-sub">Authentic Flavor Crafted Daily</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#products" class="nav-link">Our Products</a>
+        <a href="#why-choose-us" class="nav-link">Why Choose Us</a>
+        <a href="#about-us" class="nav-link">About Us</a>
+        <a href="#delivery" class="nav-link">Delivery Information</a>
+        <a href="#contact" class="nav-link">Contact Us</a>
+        <a href="#policies" class="nav-link">Policies</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="openSearchBtn" aria-label="Search Products" title="Search Products">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button type="button" class="track-pill-btn" id="jumpTrackBtn">Track Order</button>
+        <button type="button" class="cart-btn" id="openCartBtn" aria-label="Open Spice Bag">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Bag</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Expandable Search Bar -->
+    <div class="header-search-bar" id="headerSearchBar" hidden>
+      <div class="container header-search-inner">
+        <input type="search" id="headerSearchInput" placeholder="Search Sambar Powder, Moringa Idli Podi, Karuppu Kavuni, Biryani Masala..." aria-label="Search masalas" />
+        <button type="button" class="btn btn-sm btn-primary" id="headerSearchGo">Search</button>
+        <button type="button" class="icon-btn-dark" id="closeSearchBtn" aria-label="Close Search">&times;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-emblem-row">
+            <img src="/images/tasty-tongue-logo.jpg" alt="Tasty Tongue Masalas Emblem" class="hero-logo-card" />
+            <div class="hero-badge-stack">
+              <span class="pill-tag">Small-Batch South Indian Spice House</span>
+              <p class="hero-kicker">Sun-Dried • Stone-Aroma • Zero Preservatives</p>
+            </div>
+          </div>
+
+          <h1 class="hero-title">SPICE UP YOUR TASTE!</h1>
+          <p class="hero-lead">
+            Try our delicious masala products — <strong>crafted for rich, authentic flavor</strong>. From daily Sambar &amp; Rasam powders to heritage Karuppu Kavuni Kanji and fragrant Biryani blends.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#products" class="btn btn-primary btn-lg">Explore All 15 Masalas</a>
+            <a href="#delivery" class="btn btn-outline btn-lg">Track Order</a>
+            <a href="tel:+919944982329" class="phone-cta">
+              <span class="phone-icon">☎</span>
+              <span>
+                <small>Direct Order Line</small>
+                <strong>99449 82329</strong>
+              </span>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-stat">
+              <strong>15</strong>
+              <span>Signature Blends</span>
+            </div>
+            <div class="highlight-stat">
+              <strong>100%</strong>
+              <span>Pure Ingredients</span>
+            </div>
+            <div class="highlight-stat">
+              <strong>₹499+</strong>
+              <span>Free Delivery</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="poster-frame">
+            <div class="poster-inner">
+              <img src="/images/hero-spices.jpg" alt="Four wooden bowls of vibrant Tasty Tongue chilli, sambar, coriander, and garam masala powders" class="hero-image" />
+              <div class="poster-caption">
+                <div>
+                  <span class="caption-eyebrow">Freshly Milled This Week</span>
+                  <strong>Pure Spices, Zero Fillers</strong>
+                </div>
+                <a href="#products" class="btn btn-sm btn-gold">Shop Now →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Category Strip -->
+      <div class="container category-strip">
+        <button type="button" class="cat-feature-card" data-jump-category="Everyday Essentials">
+          <img src="/images/hero-spices.jpg" alt="Everyday spice powders" />
+          <div>
+            <span>Everyday Essentials</span>
+            <small>Sambar, Rasam, Chilli, Coriander, Kulambu Thool</small>
+          </div>
+        </button>
+        <button type="button" class="cat-feature-card" data-jump-category="Idli Podi & Side Blends">
+          <img src="/images/idli-podi.jpg" alt="Classic and Moringa Idli Podi on banana leaf" />
+          <div>
+            <span>Idli Podi &amp; Sides</span>
+            <small>Classic Idli Podi &amp; Shade-Dried Moringa Podi</small>
+          </div>
+        </button>
+        <button type="button" class="cat-feature-card" data-jump-category="Health & Nutrition Mixes">
+          <img src="/images/health-mixes.jpg" alt="Karuppu Kavuni and Multi-Grain Health Mixes" />
+          <div>
+            <span>Health &amp; Milk Mixes</span>
+            <small>Karuppu Kavuni Kanji, Multi-Grain &amp; Immunity Mix</small>
+          </div>
+        </button>
+        <button type="button" class="cat-feature-card" data-jump-category="Signature Curry & Feast Masalas">
+          <img src="/images/hero-spices.jpg" alt="Curry, Chicken, Biryani and Mutton Masalas" />
+          <div>
+            <span>Curry &amp; Feast Blends</span>
+            <small>Curry, Chicken, Biryani &amp; Mutton Masala</small>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Our Products Catalog Section -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Our Pantry Collection</span>
+            <h2 class="section-title">Our Products</h2>
+            <p class="section-subtitle">Select your preferred pack size (100g – 1kg), inspect ingredients &amp; cooking tips, and build your spice bag.</p>
+          </div>
+          <div class="catalog-search-box">
+            <input type="search" id="catalogSearchInput" placeholder="Filter by spice or ingredient..." aria-label="Filter products" />
+          </div>
+        </div>
+
+        <!-- Category & Spice Level Filters -->
+        <div class="filter-bar">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories">
+            <button type="button" class="filter-tab active" data-category="All">All Products (15)</button>
+            <button type="button" class="filter-tab" data-category="Everyday Essentials">Everyday Essentials</button>
+            <button type="button" class="filter-tab" data-category="Idli Podi & Side Blends">Idli Podi &amp; Sides</button>
+            <button type="button" class="filter-tab" data-category="Health & Nutrition Mixes">Health &amp; Milk Mixes</button>
+            <button type="button" class="filter-tab" data-category="Signature Curry & Feast Masalas">Curry &amp; Feast Masalas</button>
+          </div>
+
+          <div class="spice-filters" id="spiceFilters">
+            <button type="button" class="heat-pill active" data-heat="All">All Heat</button>
+            <button type="button" class="heat-pill" data-heat="Mild">Mild</button>
+            <button type="button" class="heat-pill" data-heat="Medium">Medium</button>
+            <button type="button" class="heat-pill" data-heat="Bold">Bold</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid">
+          <!-- Rendered dynamically from GET /api/products -->
+        </div>
+
+        <div class="empty-state" id="productsEmpty" hidden>
+          <p>No masala blends matched your filter. Try clearing the search or choosing another category.</p>
+          <button type="button" class="btn btn-outline" id="resetFiltersBtn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="section why-section" id="why-choose-us">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="section-eyebrow">The Tasty Tongue Promise</span>
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-subtitle">Every pouch is crafted like we grind for our own family kitchen — unhurried, clean, and bursting with natural aroma.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">01</div>
+            <h3>Sun-Dried Sourcing</h3>
+            <p>We hand-select plump Guntur &amp; Kashmiri chilies, green-grade coriander, and farm-fresh moringa leaves directly at peak harvest.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">02</div>
+            <h3>Slow-Roast &amp; Cool-Grind</h3>
+            <p>Gentle slow roasting awakens essential oils without scorching, followed by low-temperature milling to lock in bold kitchen aroma.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">03</div>
+            <h3>Zero Fillers or Artificial Dye</h3>
+            <p>No added starch, synthetic red coloring, MSG, or anti-caking chemicals — just 100% honest spices, roasted lentils, and heritage grains.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">04</div>
+            <h3>Tamper-Evident Fresh Packs</h3>
+            <p>Small-batch pouches are packed immediately after grinding in food-grade moisture-barrier pouches so the last spoonful tastes like the first.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="section about-section" id="about-us">
+      <div class="container about-grid">
+        <div class="about-collage">
+          <img src="/images/idli-podi.jpg" alt="Traditional South Indian idlis with Classic and Moringa Idli Podi" class="about-photo-main" />
+          <img src="/images/health-mixes.jpg" alt="Karuppu Kavuni and Multi-Grain Health Mixes" class="about-photo-inset" />
+        </div>
+        <div class="about-copy">
+          <span class="section-eyebrow">Our Kitchen Story</span>
+          <h2 class="section-title">About Us</h2>
+          <p>
+            <strong>Tasty Tongue Masalas</strong> was born from a simple longing: to bring back the unmistakable fragrance of home-roasted sambar powder, crunchy urad idli podi, and nourishing grandmother-approved kanji mixes to busy modern kitchens.
+          </p>
+          <p>
+            Whether it is a comforting bowl of pepper-rich rasam on a rainy evening, a protein-packed breakfast of <em>Karuppu Kavuni Kanji</em>, or a celebratory Sunday <em>Mutton &amp; Biryani</em> feast, our 15 handcrafted blends save prep time without ever compromising soul or authenticity.
+          </p>
+          <div class="about-checklist">
+            <div>✓ Authentic Tamil &amp; South Indian family ratios</div>
+            <div>✓ Hygienic small-batch preparation every week</div>
+            <div>✓ Retail packs, family combos &amp; bulk catering supply</div>
+          </div>
+          <div class="about-actions">
+            <a href="#products" class="btn btn-primary">Browse Our Blends</a>
+            <a href="#contact" class="btn btn-outline">Partner / Bulk Inquiry</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Delivery Information & Live Order Tracker -->
+    <section class="section delivery-section" id="delivery">
+      <div class="container delivery-grid">
+        <div class="delivery-info">
+          <span class="section-eyebrow">Dispatch &amp; Tracking</span>
+          <h2 class="section-title">Delivery Information</h2>
+          <p class="section-subtitle">
+            Because we roast and pack in fresh small batches, every order leaves our kitchen sealed for peak potency.
+          </p>
+
+          <div class="delivery-cards">
+            <div class="delivery-tier">
+              <strong>Standard Delivery</strong>
+              <span>2–4 Business Days</span>
+              <p><strong>FREE</strong> on orders ₹499 and above (₹49 flat fee below ₹499).</p>
+            </div>
+            <div class="delivery-tier">
+              <strong>Express Local Dispatch</strong>
+              <span>Same / Next Day</span>
+              <p>Available across local serviceable PIN codes for ₹79 (Free above ₹999).</p>
+            </div>
+            <div class="delivery-tier">
+              <strong>Bulk &amp; Event Orders</strong>
+              <span>Custom Schedule</span>
+              <p>Restaurants, hostels, and family functions enjoy zero shipping &amp; wholesale pricing.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Order Tracker -->
+        <div class="tracker-card">
+          <div class="tracker-header">
+            <h3>Track Your Order</h3>
+            <p>Enter your Tasty Tongue Order ID to check real-time kitchen and dispatch status.</p>
+          </div>
+          <form id="trackOrderForm" class="tracker-form">
+            <input type="text" id="trackOrderInput" placeholder="e.g. TT-2026-1001" required aria-label="Order Code" />
+            <button type="submit" class="btn btn-primary">Check Status</button>
+          </form>
+          <div class="demo-codes">
+            <span>Try sample orders:</span>
+            <button type="button" class="demo-code-pill" data-track-code="TT-2026-1001">TT-2026-1001</button>
+            <button type="button" class="demo-code-pill" data-track-code="TT-2026-1002">TT-2026-1002</button>
+          </div>
+          <div id="trackerResult" class="tracker-result" hidden></div>
+          <div id="trackerError" class="form-error" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-details">
+          <span class="section-eyebrow">Talk To Our Spice Kitchen</span>
+          <h2 class="section-title">Contact Us</h2>
+          <p>
+            Have a question about ingredients, custom spice levels, gift hampers, or bulk wholesale pricing? Reach us directly by phone, WhatsApp, or the form.
+          </p>
+
+          <div class="contact-cards-stack">
+            <a href="tel:+919944982329" class="contact-highlight-card">
+              <div class="contact-icon-circle">☎</div>
+              <div>
+                <small>Call or WhatsApp Orders</small>
+                <strong>+91 99449 82329</strong>
+                <span>Mon – Sat, 9:00 AM to 8:00 PM IST</span>
+              </div>
+            </a>
+            <a href="https://wa.me/919944982329?text=Hello%20Tasty%20Tongue%20Masalas!%20I%20would%20like%20to%20know%20more%20about%20your%20products." target="_blank" rel="noopener" class="contact-highlight-card whatsapp-card">
+              <div class="contact-icon-circle wa">💬</div>
+              <div>
+                <small>Instant Chat Support</small>
+                <strong>Message on WhatsApp</strong>
+                <span>Quick catalog assistance &amp; bulk quotes</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <form id="contactForm" class="contact-form-card">
+          <h3>Send an Inquiry</h3>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inqName">Full Name *</label>
+              <input type="text" id="inqName" required placeholder="Your name" />
+            </div>
+            <div class="field">
+              <label for="inqPhone">Phone Number *</label>
+              <input type="tel" id="inqPhone" required placeholder="10-digit mobile number" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="field">
+              <label for="inqEmail">Email (Optional)</label>
+              <input type="email" id="inqEmail" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="inqTopic">Topic</label>
+              <select id="inqTopic">
+                <option value="Bulk / Wholesale Order">Bulk / Wholesale Order</option>
+                <option value="Custom Spice Blend">Custom Spice Blend</option>
+                <option value="Delivery Query">Delivery Query</option>
+                <option value="Feedback">Feedback</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inqMessage">Message *</label>
+            <textarea id="inqMessage" rows="4" required placeholder="Tell us which masalas, pack sizes, or quantities you are interested in..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <div id="inquiryFeedback" class="form-success" hidden></div>
+          <div id="inquiryError" class="form-error" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Policies Section -->
+    <section class="section policies-section" id="policies">
+      <div class="container">
+        <div class="section-center-head">
+          <span class="section-eyebrow">Transparency &amp; Care</span>
+          <h2 class="section-title">Policies</h2>
+        </div>
+
+        <div class="policy-box">
+          <div class="policy-tabs" role="tablist">
+            <button type="button" class="policy-tab active" data-policy="freshness">Freshness &amp; Returns</button>
+            <button type="button" class="policy-tab" data-policy="shipping">Shipping Policy</button>
+            <button type="button" class="policy-tab" data-policy="privacy">Privacy Policy</button>
+            <button type="button" class="policy-tab" data-policy="terms">Terms of Service</button>
+          </div>
+          <div class="policy-content" id="policyContent">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <img src="/images/tasty-tongue-logo.jpg" alt="Tasty Tongue" />
+          <div>
+            <strong>Tasty Tongue Masalas</strong>
+            <p>Crafted for rich, authentic flavor.</p>
+          </div>
+        </div>
+        <p class="footer-note">Small-batch South Indian spice blends, idli podis, and nutritious heritage mixes prepared with clean, honest ingredients.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Our Products</a></li>
+          <li><a href="#why-choose-us">Why Choose Us</a></li>
+          <li><a href="#about-us">About Us</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Customer Care</h4>
+        <ul class="footer-links">
+          <li><a href="#delivery">Delivery &amp; Tracking</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+          <li><a href="#policies">Store Policies</a></li>
+          <li><button type="button" class="link-btn" id="openAdminBtn">Kitchen Order Portal</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Order Desk</h4>
+        <p class="footer-phone"><a href="tel:+919944982329">☎ 99449 82329</a></p>
+        <p class="footer-note">Mon – Sat: 9:00 AM – 8:00 PM IST</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Tasty Tongue Masalas. All rights reserved.</span>
+      <span>Spice Up Your Taste!</span>
+    </div>
+  </footer>
+
+  <!-- Slide-over Spice Bag (Cart) Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Your Spice Bag" hidden>
+    <div class="drawer-head">
+      <h3>Your Spice Bag</h3>
+      <button type="button" class="close-btn" id="closeCartBtn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <div class="free-ship-banner" id="freeShipBanner"></div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div class="drawer-foot" id="cartFooter">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">₹0</strong>
+      </div>
+      <div class="cart-summary-line small">
+        <span>Est. Standard Delivery</span>
+        <span id="cartDeliveryEst">₹49</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-full" id="proceedCheckoutBtn">Proceed to Checkout</button>
+      <button type="button" class="btn btn-outline btn-full" id="quickWhatsappCartBtn" style="margin-top:0.5rem;">Quick Send Bag on WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+      <button type="button" class="modal-close" id="closeProductModal" aria-label="Close modal">&times;</button>
+      <div id="productModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModalBackdrop" hidden>
+    <div class="modal-card modal-lg" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+      <button type="button" class="modal-close" id="closeCheckoutModal" aria-label="Close checkout">&times;</button>
+      <div id="checkoutFormWrapper">
+        <h2 id="checkoutTitle" class="modal-title">Complete Your Spice Order</h2>
+        <p class="modal-sub">Freshly packed and dispatched straight from the Tasty Tongue kitchen.</p>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-row-2">
+            <div class="field">
+              <label for="coName">Full Name *</label>
+              <input type="text" id="coName" required placeholder="Recipient name" />
+            </div>
+            <div class="field">
+              <label for="coPhone">Mobile Number *</label>
+              <input type="tel" id="coPhone" required placeholder="10-digit mobile number" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="coAddress">Delivery Address *</label>
+            <input type="text" id="coAddress" required placeholder="House / Flat No, Street, Landmark" />
+          </div>
+
+          <div class="form-row-3">
+            <div class="field">
+              <label for="coCity">City *</label>
+              <input type="text" id="coCity" required placeholder="e.g. Chennai" />
+            </div>
+            <div class="field">
+              <label for="coPincode">PIN Code *</label>
+              <input type="text" id="coPincode" required pattern="\d{6}" maxlength="6" placeholder="600001" />
+            </div>
+            <div class="field">
+              <label for="coEmail">Email (Optional)</label>
+              <input type="email" id="coEmail" placeholder="For receipt" />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="coDelivery">Delivery Speed</label>
+              <select id="coDelivery">
+                <option value="Standard Delivery">Standard Delivery (Free ₹499+ / ₹49)</option>
+                <option value="Express Local">Express Local (Free ₹999+ / ₹79)</option>
+                <option value="Bulk Wholesale">Bulk Wholesale (Free Shipping)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="coPayment">Payment Preference</label>
+              <select id="coPayment">
+                <option value="UPI on Delivery">UPI on Delivery</option>
+                <option value="Cash on Delivery">Cash on Delivery</option>
+                <option value="WhatsApp Pay Link">WhatsApp Pay Link</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="coNotes">Kitchen Notes (Optional)</label>
+            <input type="text" id="coNotes" placeholder="e.g. Mild spice preference or call on arrival" />
+          </div>
+
+          <div class="checkout-totals" id="checkoutTotalsBox"></div>
+
+          <div id="checkoutError" class="form-error" hidden></div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" id="placeOrderBtn">Place Order &amp; Send on WhatsApp</button>
+        </form>
+      </div>
+
+      <div id="orderSuccessWrapper" hidden></div>
+    </div>
+  </div>
+
+  <!-- Kitchen Admin Portal Modal -->
+  <div class="modal-backdrop" id="adminModalBackdrop" hidden>
+    <div class="modal-card modal-xl" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+      <button type="button" class="modal-close" id="closeAdminModal" aria-label="Close Kitchen Portal">&times;</button>
+      <div id="adminAuthView">
+        <h2 id="adminModalTitle" class="modal-title">Kitchen Order Portal</h2>
+        <p class="modal-sub">Authorized staff access to manage orders, roasting status, customer inquiries, and stock. <br/><small>Demo PIN: <code>1234</code></small></p>
+        <form id="adminLoginForm" class="admin-login-form">
+          <input type="password" id="adminPinInput" placeholder="Enter Kitchen PIN" required />
+          <button type="submit" class="btn btn-primary">Unlock Portal</button>
+        </form>
+        <div id="adminAuthError" class="form-error" hidden></div>
+      </div>
+
+      <div id="adminDashboardView" hidden></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/app.js?v=3"></script>
+</body>
+</html>

@@ -79,19 +79,137 @@
     }, 2800);
   }
 
-  async function apiFetch(url, options = {}) {
-    const res = await fetch(url, {
-      headers: {
-        'Content-Type': 'application/json',
-        ...(options.headers || {})
-      },
-      ...options
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(data.error || `Request failed (${res.status})`);
+  const STATIC_ORDERS_KEY = 'tasty_tongue_static_orders_v1';
+
+  function buildStaticWhatsAppUrl(order, items) {
+    const lines = [
+      'Hello Tasty Tongue Masalas!',
+      `Order ID: *${order.order_code}*`,
+      `Customer: ${order.customer_name} (${order.phone})`,
+      `Address: ${order.address}, ${order.city} - ${order.pincode}`,
+      `Delivery: ${order.delivery_type} | Payment: ${order.payment_method}`,
+      '',
+      '*Items:*',
+      ...items.map((i) => `• ${i.product_name} (${i.pack_size}) x ${i.quantity} = ₹${i.line_total}`),
+      '',
+      `Subtotal: ₹${order.subtotal}`,
+      `Delivery: ${order.delivery_fee === 0 ? 'FREE' : `₹${order.delivery_fee}`}`,
+      `*Total: ₹${order.total}*`
+    ];
+    if (order.notes) lines.push(`Notes: ${order.notes}`);
+    return `https://wa.me/919944982329?text=${encodeURIComponent(lines.join('\n'))}`;
+  }
+
+  function handleStaticFallback(url, options = {}) {
+    const catalog = window.TASTY_TONGUE_STATIC_CATALOG;
+    if (!catalog) {
+      throw new Error('Backend server is unreachable.');
     }
-    return data;
+    const method = (options.method || 'GET').toUpperCase();
+
+    if (method === 'GET' && url === '/api/products') {
+      return { products: catalog.products };
+    }
+
+    if (method === 'POST' && url === '/api/orders') {
+      const body = JSON.parse(options.body || '{}');
+      const items = (body.items || []).map((reqItem) => {
+        const prod = catalog.products.find((p) => p.slug === reqItem.slug || p.id === reqItem.product_id);
+        if (!prod) throw new Error('Product not found');
+        const pack = prod.weight_options.find((w) => w.label === reqItem.pack_size) || prod.weight_options[0];
+        const qty = Math.max(1, Number(reqItem.quantity) || 1);
+        return {
+          product_id: prod.id,
+          product_name: prod.name,
+          pack_size: pack.label,
+          unit_price: pack.price,
+          quantity: qty,
+          line_total: pack.price * qty
+        };
+      });
+      if (!body.customer_name || body.customer_name.length < 2) throw new Error('Please enter a valid full name.');
+      if (!body.phone || body.phone.replace(/\D/g, '').length < 10) throw new Error('Please enter a valid 10-digit mobile number.');
+      if (!body.address || !body.city || !/^\d{6}$/.test(body.pincode || '')) {
+        throw new Error('Please provide complete address, city, and 6-digit PIN code.');
+      }
+      if (items.length === 0) throw new Error('Your spice bag is empty.');
+
+      const subtotal = items.reduce((s, i) => s + i.line_total, 0);
+      const deliveryFee = computeDeliveryEstimate(subtotal, body.delivery_type || 'Standard Delivery');
+      const orderCode = `TT-2026-${Math.floor(2000 + Math.random() * 7999)}`;
+      const order = {
+        order_code: orderCode,
+        customer_name: body.customer_name,
+        phone: body.phone,
+        email: body.email || '',
+        address: body.address,
+        city: body.city,
+        pincode: body.pincode,
+        delivery_type: body.delivery_type || 'Standard Delivery',
+        payment_method: body.payment_method || 'UPI on Delivery',
+        notes: body.notes || '',
+        subtotal,
+        delivery_fee: deliveryFee,
+        total: subtotal + deliveryFee,
+        status: 'Pending'
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STATIC_ORDERS_KEY) || '{}');
+        saved[orderCode] = { order, items };
+        localStorage.setItem(STATIC_ORDERS_KEY, JSON.stringify(saved));
+      } catch {}
+      return { order, items, whatsapp_url: buildStaticWhatsAppUrl(order, items) };
+    }
+
+    if (method === 'GET' && url.startsWith('/api/orders/')) {
+      const code = decodeURIComponent(url.slice('/api/orders/'.length)).trim().toUpperCase();
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STATIC_ORDERS_KEY) || '{}');
+      } catch {}
+      const found = saved[code] || catalog.sampleOrders[code];
+      if (!found) throw new Error(`No order found with ID "${code}".`);
+      return found;
+    }
+
+    if (method === 'POST' && url === '/api/inquiries') {
+      const body = JSON.parse(options.body || '{}');
+      const msg = `Hello Tasty Tongue Masalas!\nInquiry (${body.topic || 'General'}):\nName: ${body.name}\nPhone: ${body.phone}\nMessage: ${body.message}`;
+      window.open(`https://wa.me/919944982329?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+      return { inquiry: body };
+    }
+
+    if (url.startsWith('/api/admin/')) {
+      throw new Error('Kitchen Order Portal requires the Node.js backend (run locally or deploy to Railway/Render).');
+    }
+
+    throw new Error('Endpoint unavailable in static mode.');
+  }
+
+  async function apiFetch(url, options = {}) {
+    try {
+      const res = await fetch(url, {
+        headers: {
+          'Content-Type': 'application/json',
+          ...(options.headers || {})
+        },
+        ...options
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json') && (res.status === 404 || res.status === 405)) {
+        return handleStaticFallback(url, options);
+      }
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    } catch (err) {
+      if (err instanceof TypeError) {
+        return handleStaticFallback(url, options);
+      }
+      throw err;
+    }
   }
 
   // Products Loading & Filtering
@@ -100,7 +218,10 @@
     grid.innerHTML = '<p style="color:#6E4A36;">Loading fresh spice blends...</p>';
     try {
       const data = await apiFetch('/api/products');
-      state.products = data.products;
+      state.products = data.products.map((p) => ({
+        ...p,
+        image_url: String(p.image_url || '').replace(/^\/images\//, './images/')
+      }));
       for (const product of state.products) {
         if (!state.selectedPackBySlug[product.slug]) {
           state.selectedPackBySlug[product.slug] = product.weight_options[0]?.label;
